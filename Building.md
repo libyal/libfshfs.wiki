@@ -77,6 +77,7 @@ Since Microsoft Visual Studio does not come with a Unix shell or equivalent you'
 git clone https://github.com/libyal/libfshfs.git
 cd libfshfs\
 .\synclibs.ps1
+.\synczlib.ps1
 .\autogen.ps1
 ```
 
@@ -86,6 +87,10 @@ Before you build the libfshfs source code using the GNU Compiler Collection (GCC
 
 * On a Linux system make sure you have build-essential (Debian-based) or the Development Tools (RedHat-based) packages installed.
 * On a macOS system make sure you have XCode (with command line tools) or MacPorts (or equivalent) installed.
+
+Also make sure to have the following dependencies including source headers installed:
+* zlib (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
+* libcrypto (part of OpenSSL) (optional but recommended, can be disabled by --with-openssl=no)
 
 To build the libfshfs source code change into the source directory and run the following commands:
 ```
@@ -128,7 +133,8 @@ To make a static library add --enable-shared=no to configure, .e.g:
 Some distributions provide separate packages for static versions of libraries. Make sure you have a static versions of:
 
 * glibc
-
+* zlib (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
+* libcrypto (part of OpenSSL) (optional but recommended, can be disabled by --with-openssl=no)
 
 To make static executables add --enable-static-executables=yes to configure, .e.g:
 ```
@@ -167,6 +173,8 @@ If you want to use Cygwin to build libfshfs make sure to have the following pack
 * libtool
 * make
 * pkg-config
+* zlib-devel (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
+* libssl-devel (optional but recommended, can be disabled by --with-openssl=no)
 
 After following the GNU Compiler Collection (GCC) build instructions you should end up with the following DLL:
 ```
@@ -214,7 +222,7 @@ To build libfshfs on Sun Solaris make sure that /usr/ccs/bin and /usr/sfw/bin ar
 # Using Minimalist GNU for Windows (MinGW)
 To compile libfshfs using MinGW you'll need:
 * MinGW
-
+* MinGW build of zlib library and source headers (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
 
 To build use:
 ```
@@ -347,6 +355,10 @@ Also see the section: Microsoft Visual Studio 2010 express and 64-bit compilatio
 Note that if you want to build libfshfs from source checked out of git with Visual Studio make sure the autotools are able to make a distribution package of libfshfs before trying to build it.
 You can create distribution package by running: "make dist".
 
+To compile libfshfs using Microsoft Visual Studio you'll need:
+
+* zlib (for DEFLATE compression support)
+
 
 ## Verbose and debug output
 To troubleshoot issues or for low-level format analysis libfshfs supports verbose and debug output.
@@ -361,6 +373,11 @@ Add the following definitions:
 #define HAVE_VERBOSE_OUTPUT     1
 #define HAVE_DEBUG_OUTPUT       1
 ```
+
+## zlib
+Download the latest zlib source distribution package including from the zlib project site: https://zlib.net/.
+Extract the contents of the zlib source distribution package to the directory containing the libfshfs-```<version>``` directory.
+Normally the extracted zlib source directory will have a version number e.g. zlib-1.2.8, to remain version independent rename the directory to zlib.
 
 ## Python-bindings
 To compile the pyfshfs Python-bindings you'll need the Python development files which are part of the Python.org windows installer package.
@@ -414,6 +431,10 @@ Make sure you use define LIBFSHFS_DLL_IMPORT before including <libfshfs.h>.
 
 To be able to use the DLL on other systems than the build system you'll also need to provide:
 * the Microsoft Visual C++ Run-Time DLL (part of the Visual C++ Redistributable package)
+libfshfs.dll is dependent on:
+* zlib.dll
+
+These DLLs can be found in the same directory as libfshfs.dll.
 
 ## 64-bit with Microsoft Visual Studio express
 To build a 64-bit version of libfshfs with Microsoft Visual Studio
@@ -465,7 +486,7 @@ This will create a subdirectory named vs2010 which contains the Visual Studio
 
 To build libfshfs using the Debian package tools make sure you have the following packages installed:
 ```
-sudo apt install build-essential debhelper fakeroot autotools-dev python-dev python-setuptools python3-dev python3-setuptools
+sudo apt install build-essential debhelper fakeroot autotools-dev zlib1g-dev libssl-dev python-dev python-setuptools python3-dev python3-setuptools
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
@@ -490,10 +511,21 @@ To install, e.g. the library:
 sudo dpkg -i libfshfs_<version>-1_<arch>.deb
 ```
 
+## Troubleshooting
+
+```
+dpkg-source: error: can't build with source format '3.0 (quilt)': no upstream tarball' found at ../libfshfs-<version>.orig.tar.{bz2,gz,lzma,xz}
+```
+
+This means dpkg-buildpackage cannot find the source distribution package. Make sure it is provided as:
+```
+../libfshfs-<version>.orig.tar.gz
+```
+
 # Using RedHat package tools (RPM)
 To build libfshfs using the RedHat package tools make sure you have the following packages installed:
 ```
-dnf install rpm-build python-devel python3-devel
+dnf install rpm-build zlib-devel openssl-devel python-devel python3-devel
 ```
 
 To build:
