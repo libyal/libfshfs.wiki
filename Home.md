@@ -20,6 +20,7 @@ Supported HFS format features:
 
 * ZLIB (DEFLATE) compression
 * LZVN compression
+* extended attributes
 
 Unsupported HFS format features:
 
@@ -28,12 +29,11 @@ Unsupported HFS format features:
 
 Planned:
 
-* Complete resource fork support
-* Complete named fork (extended attributes) support
+* Complete extents extended attribute value data (kHFSPlusAttrExtents) support
 
 For more information see:
 
 * [How to build from source](https://github.com/libyal/libfshfs/wiki/Building)
 * [Downloads](https://github.com/libyal/libfshfs/releases)
-* [Documentation](https://github.com/libyal/libfshfs/tree/master/documentation)
+* [Documentation](https://github.com/libyal/libfshfs/tree/main/documentation)
 
