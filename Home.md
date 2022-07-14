@@ -1,4 +1,4 @@
-libfshfs is a library to access the Mac OS Hierarchical File System (HFS).
+libfshfs is a library to access the Hierarchical File System (HFS) format.
 
 Project information:
 
