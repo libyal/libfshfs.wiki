@@ -1,5 +1,5 @@
 # Introduction
-To mount a Hierarchical File System (HFS) you can use fshfsmount.
+To mount a Hierarchical File System (HFS) volume you can use fshfsmount.
 
 There is support for the following back-ends:
 
@@ -32,7 +32,7 @@ fshfsmount -o $(( 1024 * 512 )) image.dmg /mnt/fuse
 
 This will expose a file system contained in the HFS volume.
 ```
-/mnt/fuse/fshfs1
+/mnt/fuse/.Spotlight-V100/Store-V1/VolumeConfig.plist
 ```
 
 If you get the error:
@@ -42,17 +42,6 @@ No sub system to mount FSHFS.
 
 That means fuse was not detected when building the fshfstools, check if you have fuse-dev installed and if ./configure is able to detect it.
 The last part of the ./configure output shows you this in an overview.
-
-If your operating system supports loop devices, such as Linux, mount can be used
-to mount the device file as a loop device:
-```
-mount -o loop,ro /mnt/fuse/fshfs1 /mnt/file_system
-```
-
-On Mac OS hdiutil can be used to mount the device file:
-```
-hdiutil attach -imagekey diskimage-class=CRawDiskImage -nomount /mnt/fuse/fshfs1
-```
 
 ## Obtaining the volume offset
 There are several ways to obtain the volume offset.
@@ -100,7 +89,7 @@ At the moment the fshfsmount keeps a hold on the console.
 
 This will expose a file system contained in the HFS volume.
 ```
-X:\FSHFS1
+X:\.Spotlight-V100\Store-V1\VolumeConfig.plist
 ```
 
 # Unmounting
